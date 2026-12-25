@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beat Lab — BPM &amp; Key Studio</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=99" />
+</head>
+<body>
+  <main id="analyze-panel" class="studio">
+    <header class="topbar">
+      <div class="brand">
+        <span class="pill">BEAT LAB</span>
+        <h1>BPM &amp; Key Studio</h1>
+      </div>
+      <div class="actions">
+        <span id="status" class="status">Ожидание файла</span>
+        <button type="button" id="copy-meta" class="btn">Копировать тег</button>
+      </div>
+    </header>
+
+    <section class="dropbar">
+      <div class="actions">
+        <label class="btn btn-primary" for="audio-file">Выбрать файл</label>
+        <input id="audio-file" type="file" accept="audio/*,.mid,.midi" hidden />
+      </div>
+      <div id="filename-hint" class="hint">Выбери луп или бит для анализа</div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <span>TEMPO / BPM</span>
+          <span id="bpm-mode" class="muted">Auto</span>
+        </div>
+        <div class="bpm-row">
+          <button type="button" id="bpm-half" class="btn">1/2</button>
+          <button type="button" id="bpm-minus" class="btn">-1</button>
+          <input id="bpm-input" type="number" min="45" max="240" step="1" value="120" />
+          <button type="button" id="bpm-plus" class="btn">+1</button>
+          <button type="button" id="bpm-dbl" class="btn">×2</button>
+        </div>
+        <div class="muted small">Кандидаты librosa</div>
+        <div id="bpm-candidates" class="chips"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span>KEY / SCALE</span>
+          <span id="key-conf" class="conf">0%</span>
+        </div>
+        <div class="key-row">
+          <span id="key-main" class="key-val">—</span>
+          <button type="button" id="key-relative" class="badge" style="display:none"></button>
+        </div>
+        <div class="meter"><div id="key-conf-bar" class="meter-fill"></div></div>
+        <div class="row-gap">
+          <button type="button" class="btn small" data-transpose="-1">-1 пт</button>
+          <button type="button" class="btn small" data-transpose="1">+1 пт</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span>PREVIEW</span>
+          <span id="audio-meta" class="muted">00:00</span>
+        </div>
+        <audio id="audio-preview" controls preload="metadata"></audio>
+        <div id="midi-summary" class="muted small"></div>
+        <canvas id="piano-roll" width="900" height="160" style="display:none;width:100%;height:160px;border-radius:10px;background:#0b0d12;"></canvas>
+        <label class="field">
+          <span class="muted small">Подпись для экспорта</span>
+          <input id="export-template" type="text" readonly value="120 BPM · —" />
+        </label>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span>HISTORY</span>
+          <button type="button" id="clear-history" class="link-btn">Очистить</button>
+        </div>
+        <ul id="history-list" class="history"></ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="./app.js?v=2"></script>
+</body>
+</html>

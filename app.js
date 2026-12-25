@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8765/analyze";
+const API_URL = [https://beat-lab-34.onrender.com/analyze](https://beat-lab-34.onrender.com/analyze)
 
 const HISTORY_KEY = "beatlab_analyzer_history_v2";
 
